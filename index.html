@@ -1,114 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="rgb(255, 255, 255)">
-  <meta name="description" content="WAMLink: A Recurrent World Action Model for End to End Autonomous Driving.">
-  <meta name="author" content="Kaiser Hamid, Can Cui, Md Mostafijur Rahman, Nade Liang">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="WAMLink: A Recurrent World Action Model for End to End Autonomous Driving">
-  <meta property="og:description" content="WAMLink research project page.">
-  <meta property="og:image" content="https://kaiser-75.github.io/wamlink.github.io/static/images/wamlink-icon.png">
-  <meta property="og:url" content="https://kaiser-75.github.io/wamlink.github.io/">
-  <meta name="twitter:card" content="summary">
-  <title>WAMLink: A Recurrent World Action Model for End to End Autonomous Driving</title>
-
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="icon" type="image/png" sizes="512x512" href="static/images/wamlink-icon.png">
-  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      color-scheme: light;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: rgb(255, 255, 255);
-      color: rgb(30, 41, 59);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page {
-      width: min(1100px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 74px 0 0;
-    }
-
-    .project-header {
-      text-align: center;
-    }
-
-    .paper-title {
-      margin: 0 auto;
-      max-width: 1050px;
-      font-size: clamp(2rem, 3.65vw, 3.15rem);
-      font-weight: 750;
-      line-height: 1.27;
-      letter-spacing: -0.035em;
-    }
-
-    .project-name {
-      background: linear-gradient(
-        100deg,
-        rgb(0, 176, 193) 0%,
-        rgb(29, 111, 225) 35%,
-        rgb(104, 75, 217) 68%,
-        rgb(227, 136, 64) 100%
-      );
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      font-weight: 800;
-    }
-
-    .authors {
-      margin: 27px auto 0;
-      color: rgb(56, 81, 118);
-      font-size: clamp(1rem, 1.7vw, 1.22rem);
-      font-weight: 500;
-      line-height: 1.9;
-    }
-
-    @media (max-width: 640px) {
-      .page {
-        width: calc(100% - 36px);
-        padding-top: 46px;
-      }
-
-      .paper-title {
-        font-size: clamp(1.75rem, 7vw, 2.35rem);
-        line-height: 1.3;
-      }
-
-      .authors {
-        margin-top: 23px;
-        line-height: 1.75;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="WAMLink explores learning the world through planning with a recurrent world-action model for end-to-end autonomous driving.">
+<meta name="author" content="Kaiser Hamid, Can Cui, Md Mostafijur Rahman, Nade Liang">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WAMLink: A Recurrent World-Action Model for End-to-End Autonomous Driving">
+<meta property="og:description" content="Can world understanding emerge through the process of learning to plan?">
+<meta property="og:image" content="https://kaiser-75.github.io/wamlink.github.io/static/images/wamlink-icon.png">
+<meta property="og:url" content="https://kaiser-75.github.io/wamlink.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WAMLink: A Recurrent World-Action Model for End-to-End Autonomous Driving">
+<meta name="twitter:description" content="Learning the world through planning.">
+<meta name="twitter:image" content="https://kaiser-75.github.io/wamlink.github.io/static/images/wamlink-icon.png">
+<title>WAMLink: A Recurrent World-Action Model for End-to-End Autonomous Driving</title>
+<link rel="icon" href="static/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="static/images/wamlink-icon.png">
+<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--blue:#315eaa;--soft:#f4f7fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.75}.page{width:min(1100px,calc(100% - 48px));margin:auto;padding:74px 0 0}.project-header{text-align:center}.paper-title{margin:0 auto;max-width:1050px;font-size:clamp(2rem,3.65vw,3.15rem);font-weight:750;line-height:1.27;letter-spacing:-.035em}.project-name{background:linear-gradient(100deg,#00b0c1,#1d6fe1 35%,#684bd9 68%,#e38840);background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:800}.authors{margin:27px auto 0;color:#385176;font-size:clamp(1rem,1.7vw,1.22rem);font-weight:500;line-height:1.9}.authors span,.affiliations span{display:inline-block;margin:0 8px}.affiliations{margin:8px 0 0;font-size:1rem;color:#475569}sup{font-size:.68em;vertical-align:super}.links,.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:25px 0}.links a,.links span{border-radius:24px;padding:8px 19px;font-size:.9rem;font-weight:600;background:#253247;color:white;text-decoration:none}.links span{background:#f1f5f9;color:#64748b}.nav{gap:24px;margin:28px 0 0;font-size:.87rem}.nav a{color:var(--muted);text-decoration:none}.nav a:hover,a:focus-visible{color:var(--blue)}section{margin:64px auto;scroll-margin-top:24px}h2{font-size:clamp(1.55rem,2.6vw,2rem);letter-spacing:-.035em;line-height:1.25;margin:0 0 23px;text-align:center}h3{font-size:1.25rem;letter-spacing:-.025em;margin:0 0 10px}p{margin:0 0 16px}.abstract{max-width:900px}.abstract p{text-align:left}.tldr{margin:34px auto 0;max-width:960px;background:var(--soft);border:1px solid #e1e9f6;border-left:4px solid #3974c6;border-radius:10px;padding:19px 24px;text-align:left;font-size:1.04rem}.tldr strong{color:#244d91}.video-slot{aspect-ratio:16/9;background:#f5f7fa;border:1px dashed #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);gap:8px;overflow:hidden}.video-slot svg{width:40px;height:40px;stroke:#8496ae;fill:none}.video-slot video{width:100%;height:100%;object-fit:contain;background:#111827}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.video-grid .video-slot{border-radius:8px}.small{font-size:.87rem;color:var(--muted)}.center{text-align:center}.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.method-card{border:1px solid var(--line);border-radius:12px;padding:22px}.method-card h3{font-size:1.03rem;color:#315eaa}.method-card p{font-size:.92rem;margin:0}.benchmark{margin:32px 0 42px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:15px 0 9px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem;font-variant-numeric:tabular-nums}th,td{padding:11px 16px;text-align:center;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead th{background:#f8fafc;font-weight:600;color:#475569}thead tr:first-child th[colspan]{border-bottom:1px solid #d6e0ed}tbody tr:last-child td{border-bottom:0}.ours{background:#edf3fc;font-weight:700;color:#244d91}.split th{text-align:left;background:#f8fafc;color:#475569;font-size:.82rem}.split th:first-child{text-align:left}.benchmark p{margin-bottom:8px}.footnote{font-size:.82rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;color:var(--muted);font-size:.85rem}a{color:var(--blue)}@media(max-width:640px){.page{width:calc(100% - 36px);padding-top:46px}.paper-title{font-size:clamp(1.75rem,7vw,2.35rem);line-height:1.3}.authors{margin-top:23px;line-height:1.75}.method-grid,.video-grid{grid-template-columns:1fr}section{margin:46px auto}.tldr{padding:15px 17px}th,td{padding:9px 12px}.nav{gap:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.navsim table{font-size:.81rem}.navsim th,.navsim td{padding:10px 9px}.navsim th:last-child,.navsim td:last-child{border-left:1px solid var(--line);font-weight:600}
+</style>
 </head>
 <body>
-  <main class="page">
-    <header class="project-header">
-      <h1 class="paper-title">
-        <span class="project-name">WAMLink</span>: A Recurrent World Action Model for End to End Autonomous Driving
-      </h1>
-      <p class="authors">
-        Kaiser Hamid, Can Cui, Md Mostafijur Rahman, Nade Liang
-      </p>
-    </header>
-  </main>
+<main class="page">
+<header class="project-header">
+<h1 class="paper-title"><span class="project-name">WAMLink</span>: A Recurrent World-Action Model for End-to-End Autonomous Driving</h1>
+<p class="authors"><span>Kaiser Hamid<sup>1</sup></span><span>Can Cui<sup>2</sup></span><span>Md Mostafijur Rahman<sup>1</sup></span><span>Nade Liang<sup>1</sup></span></p>
+<p class="affiliations"><span><sup>1</sup> Texas Tech University</span><span><sup>2</sup> Purdue University</span></p>
+<div class="links"><span>Paper · Coming soon</span><span>Code · Coming soon</span></div>
+<nav class="nav" aria-label="Project sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#benchmarks">Benchmarks</a><a href="#videos">Videos</a></nav>
+</header>
+<div class="tldr"><strong>TL;DR:</strong> WAMLink explores learning the world through planning, where a recurrent planning state connects action generation and future-world prediction, allowing both capabilities to develop through a shared learning process.</div>
+<section aria-label="Project overview video"><div class="video-slot" data-video="static/videos/teaser.mp4"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M16 12 L28 20 L16 28 Z"/></svg><strong>Project overview video</strong><span class="small">Coming soon</span></div></section>
+<section id="abstract" class="abstract"><h2>Abstract</h2>
+<p>Recent advances in generative video models have opened a new direction for autonomous driving, where learning how the world evolves provides a foundation for learning how to act. Existing world-action models primarily investigate how generative world representations can inform action prediction. We explore a complementary question: <strong>Can world understanding emerge through the process of learning to plan?</strong></p>
+<p>We introduce <strong>WAMLink</strong>, a recurrent world-action model that links world prediction and action planning through a shared Workspace. The central idea is to make the internal representation of the planner part of the world-generation process. Through recurrent interactions between Scene, Action, and Workspace, WAMLink constructs a planning state that serves both trajectory generation and future-video prediction.</p>
+<p>By jointly optimizing Action and Video flow matching, WAMLink integrates future-world supervision directly into the planning process, allowing world prediction and action generation to shape the same recurrent representation. This formulation investigates a new direction for world-action modeling: <strong>learning the world through planning</strong>, with the goal of improving driving performance, scalability, and computational efficiency.</p></section>
+<section id="method"><h2>Method</h2><div class="method-grid"><article class="method-card"><h3>Shared Workspace</h3><p>Links world prediction and action planning through a shared internal representation.</p></article><article class="method-card"><h3>Recurrent Planning</h3><p>Recurrent interactions between Scene, Action, and Workspace construct the planning state.</p></article><article class="method-card"><h3>Joint Flow Matching</h3><p>Action and Video flow matching jointly supervise trajectory generation and future-video prediction.</p></article></div></section>
+<section id="benchmarks"><h2>Benchmarks</h2>
+<article class="benchmark navsim"><h3>1. NAVSIM</h3><p>Comparison with state-of-the-art planners on the NAVSIM <code>navtest</code> benchmark.</p><div class="table-wrap" tabindex="0"><table aria-label="NAVSIM navtest benchmark"><thead><tr><th scope="col">Method</th><th scope="col">Reference</th><th scope="col">Sensors</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">C ↑</th><th scope="col">PDMS ↑</th></tr></thead><tbody>
+<tr><td>Human Agent</td><td>–</td><td>–</td><td>100.0</td><td>100.0</td><td>87.5</td><td>100.0</td><td>99.9</td><td>94.8</td></tr>
+<tr class="split"><th colspan="9" scope="rowgroup">Traditional E2E planners</th></tr>
+<tr><td>UniAD</td><td>CVPR&#x27;23</td><td>6×C</td><td>97.8</td><td>91.9</td><td>78.8</td><td>92.9</td><td>100.0</td><td>83.4</td></tr>
+<tr><td>TransFuser</td><td>TPAMI&#x27;22</td><td>3×C+L</td><td>97.7</td><td>92.8</td><td>79.2</td><td>92.8</td><td>100.0</td><td>84.0</td></tr>
+<tr><td>DiffusionDrive</td><td>CVPR&#x27;25</td><td>3×C+L</td><td>98.2</td><td>96.2</td><td>82.2</td><td>94.7</td><td>100.0</td><td>88.1</td></tr>
+<tr><td>WoTE</td><td>ICCV&#x27;25</td><td>3×C+L</td><td>98.5</td><td>96.8</td><td>81.9</td><td>94.9</td><td>99.9</td><td>88.3</td></tr>
+<tr><td>SeerDrive</td><td>NeurIPS&#x27;25</td><td>3×C+L</td><td>98.4</td><td>97.0</td><td>83.2</td><td>94.9</td><td>99.9</td><td>88.9</td></tr>
+<tr class="split"><th colspan="9" scope="rowgroup">VLM-based planners</th></tr>
+<tr><td>AutoVLA</td><td>NeurIPS&#x27;25</td><td>3×C</td><td>98.4</td><td>95.6</td><td>81.9</td><td>98.0</td><td>99.9</td><td>89.1</td></tr>
+<tr><td>ReCogDrive</td><td>ICLR&#x27;26</td><td>1×C</td><td>97.9</td><td>97.3</td><td>87.3</td><td>94.9</td><td>100.0</td><td>90.8</td></tr>
+<tr><td>DriveVLA-W0 (Flow-Matching)</td><td>ICLR&#x27;26</td><td>1×C</td><td>98.4</td><td>95.3</td><td>80.9</td><td>95.2</td><td>100.0</td><td>87.2</td></tr>
+<tr><td>DriveVLA-W0 (Query-Base)</td><td>ICLR&#x27;26</td><td>1×C</td><td>98.7</td><td>99.1</td><td>83.3</td><td>95.3</td><td>99.3</td><td>90.2</td></tr>
+<tr><td>ExploreVLA</td><td>ECCV&#x27;26</td><td>1×C</td><td>98.8</td><td>98.4</td><td>83.5</td><td>96.5</td><td>99.9</td><td>90.4</td></tr>
+<tr><td>SGDrive</td><td>CVPR&#x27;26</td><td>1×C</td><td>98.6</td><td>97.8</td><td>85.8</td><td>96.2</td><td>100.0</td><td>91.1</td></tr>
+<tr class="split"><th colspan="9" scope="rowgroup">World-model-based planners</th></tr>
+<tr><td>Epona</td><td>ICCV&#x27;25</td><td>1×C</td><td>97.9</td><td>95.1</td><td>80.4</td><td>93.8</td><td>99.9</td><td>86.2</td></tr>
+<tr><td>PWM</td><td>NeurIPS&#x27;25</td><td>1×C</td><td>98.6</td><td>95.9</td><td>81.8</td><td>95.4</td><td>100.0</td><td>88.1</td></tr>
+<tr><td>DriveLaW</td><td>CVPR&#x27;26</td><td>1×C</td><td>99.0</td><td>97.1</td><td>81.3</td><td>96.7</td><td>100.0</td><td>89.1</td></tr>
+<tr><td>DriveVA</td><td>ECCV&#x27;26</td><td>1×C</td><td>99.2</td><td>97.5</td><td>83.5</td><td>98.7</td><td>100.0</td><td>90.9</td></tr>
+<tr><td>DriveWAM</td><td>NeurIPS&#x27;26</td><td>1×C</td><td>98.3</td><td>98.1</td><td>84.3</td><td>95.2</td><td>100.0</td><td>90.1</td></tr>
+<tr><td>SimWAM</td><td>arXiv&#x27;26</td><td>1×C</td><td>98.5</td><td>99.1</td><td>86.5</td><td>96.1</td><td>99.8</td><td>91.9</td></tr>
+<tr class="ours"><td>WAMLink (Ours)</td><td>–</td><td>1×C</td><td>–</td><td>–</td><td>–</td><td>–</td><td>100</td><td>–</td></tr>
+</tbody></table></div><p class="footnote">C denotes camera in the Sensors column and comfort in the metric columns. L denotes LiDAR. WAMLink results are pending except for the reported comfort score.</p></article>
+<article class="benchmark"><h3>2. PhysicalAI-Autonomous-Vehicles</h3><p>Open-loop trajectory planning on the 1,000-clip test subset. ADE and FDE are reported in meters.</p><div class="table-wrap" tabindex="0"><table aria-label="PhysicalAI benchmark"><thead><tr><th rowspan="2" scope="col">Method</th><th rowspan="2" scope="col">Params.</th><th colspan="2" scope="colgroup">3 s</th><th colspan="2" scope="colgroup">4 s</th></tr><tr><th scope="col">ADE ↓</th><th scope="col">FDE ↓</th><th scope="col">ADE ↓</th><th scope="col">FDE ↓</th></tr></thead><tbody>
+<tr><td>VaVAM<sup>*</sup></td><td>1.3B</td><td>2.31</td><td>4.32</td><td>–</td><td>–</td></tr>
+<tr><td>Alpamayo-1.5</td><td>10B</td><td>0.80</td><td>2.31</td><td>1.44</td><td>4.18</td></tr>
+<tr><td>DriveWAM</td><td>5B+8B</td><td>0.47</td><td>1.35</td><td>0.83</td><td>2.47</td></tr>
+<tr><td>SimWAM</td><td>6B</td><td>0.40</td><td>1.08</td><td>0.69</td><td>1.96</td></tr>
+<tr class="ours"><td>WAMLink (Ours)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div><p class="footnote">* Prediction only up to 3 s. WAMLink results are pending.</p></article>
+<article class="benchmark"><h3>3. Waymo Open Dataset (WOD-E2E)</h3><p>Open-loop trajectory planning. ADE is reported in meters and RFS denotes the Rater Feedback Score.</p><div class="table-wrap" tabindex="0"><table aria-label="Waymo benchmark"><thead><tr><th scope="col">Method</th><th scope="col">ADE@3s ↓</th><th scope="col">ADE@5s ↓</th><th scope="col">RFS ↑</th></tr></thead><tbody>
+<tr class="split"><th colspan="4" scope="rowgroup">Validation split</th></tr>
+<tr><td>Human Driver</td><td>–</td><td>–</td><td>8.13</td></tr><tr><td>VAD</td><td>3.19</td><td>5.81</td><td>4.45</td></tr><tr><td>Hu et al. (2023)</td><td>6.50</td><td>10.81</td><td>5.78</td></tr><tr><td>RAP-DINO</td><td>0.97</td><td>2.20</td><td>7.91</td></tr><tr><td>SimWAM</td><td>0.98</td><td>2.29</td><td>7.99</td></tr><tr><td>SimWAM<sup>*</sup></td><td>0.98</td><td>2.27</td><td>8.29</td></tr><tr class="ours"><td>WAMLink (Ours)</td><td>–</td><td>–</td><td>–</td></tr>
+<tr class="split"><th colspan="4" scope="rowgroup">Test split</th></tr><tr><td>UniPlan</td><td>1.31</td><td>2.99</td><td>7.78</td></tr><tr><td>dVLM-AD</td><td>1.29</td><td>3.02</td><td>7.63</td></tr><tr><td>HMVLM</td><td>1.33</td><td>3.07</td><td>7.74</td></tr><tr><td>AutoVLA<sup>*</sup></td><td>1.35</td><td>2.96</td><td>7.56</td></tr><tr><td>NoRD<sup>*</sup></td><td>1.25</td><td>–</td><td>7.71</td></tr><tr><td>SimWAM</td><td>1.22</td><td>2.69</td><td>7.77</td></tr><tr><td>SimWAM<sup>*</sup></td><td>1.21</td><td>2.68</td><td>7.84</td></tr><tr class="ours"><td>WAMLink (Ours)</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div><p class="footnote">* Reinforcement-learning refinement. WAMLink results are pending.</p></article>
+</section>
+<section id="videos"><h2>Qualitative Results</h2><p class="center small">Future-world prediction and trajectory planning examples.</p><div class="video-grid"><div class="video-slot" data-video="static/videos/scene-01.mp4"><strong>Driving scene 01</strong><span class="small">Coming soon</span></div><div class="video-slot" data-video="static/videos/scene-02.mp4"><strong>Driving scene 02</strong><span class="small">Coming soon</span></div><div class="video-slot" data-video="static/videos/scene-03.mp4"><strong>Driving scene 03</strong><span class="small">Coming soon</span></div><div class="video-slot" data-video="static/videos/scene-04.mp4"><strong>Driving scene 04</strong><span class="small">Coming soon</span></div></div></section>
+</main>
+<script>
+for (const slot of document.querySelectorAll('[data-video]')) {
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.setAttribute('aria-label', slot.querySelector('strong').textContent);
+  video.addEventListener('loadedmetadata', () => slot.replaceChildren(video), {once:true});
+  video.src = slot.dataset.video;
+}
+</script>
 </body>
 </html>
