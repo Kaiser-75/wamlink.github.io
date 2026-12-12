@@ -67,7 +67,6 @@ p { margin: 0 0 14px; }
 .metric-label { display: block; color: var(--muted); font-size: .85rem; margin-top: 5px; }
 .comparison { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: 20px auto 6px; font-size: .98rem; }
 .comparison strong { color: var(--blue); }
-.comparison-note { font-size: .78rem; color: var(--muted); max-width: 850px; margin: 0 auto; }
 .benchmark-intro { color: var(--muted); text-align: center; margin: 0 auto 26px; font-size: .91rem; }
 .benchmark { margin: 30px 0 42px; scroll-margin-top: 24px; }
 .benchmark > p { color: var(--muted); font-size: .91rem; margin-bottom: 8px; }
@@ -123,8 +122,7 @@ footer p { margin-bottom: 4px; }
 <div class="metric"><strong class="metric-value">4</strong><span class="metric-label">H100 GPUs</span></div>
 <div class="metric"><strong class="metric-value">50K</strong><span class="metric-label">Training updates</span></div>
 </div>
-<div class="comparison"><span><strong>Over 6×</strong> lower training exposure</span><span><strong>Over 50×</strong> fewer planner parameters</span></div>
-<p class="comparison-note">Compared with SimWAM’s main reported configuration: 1.60M vs. 10.33M training sample presentations and 19.75M vs. 1.02B planner parameters.</p>
+<div class="comparison"><span><strong>Over 6×</strong> lower training exposure and <strong>over 50×</strong> fewer planner parameters than SimWAM.</span></div>
 </section>
 <section id="benchmarks"><h2>Benchmark Results</h2><p class="benchmark-intro">Blank WAMLink entries indicate results not yet reported.</p>
 <article class="benchmark navsim" id="navsim"><h3>1. NAVSIM</h3><p>Planning performance on the NAVSIM <code>navtest</code> benchmark.</p><div aria-label="1. NAVSIM results, scroll horizontally if needed" class="table-wrap" role="region" tabindex="0"><table aria-label="NAVSIM navtest benchmark"><thead><tr><th scope="col">Method</th><th scope="col">Reference</th><th scope="col">Sensors</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">C ↑</th><th scope="col">PDMS ↑</th></tr></thead><tbody>
