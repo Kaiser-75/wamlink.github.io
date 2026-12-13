@@ -103,6 +103,7 @@ footer p { margin-bottom: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .qualitative-frame { display: block; width: 100%; height: auto; aspect-ratio: 3.15 / 1; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.qualitative-caption { margin: 9px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
 .qualitative-link { display: inline-block; margin-top: 9px; font-size: .88rem; color: var(--blue); text-decoration: none; }
 .qualitative-link:hover { text-decoration: underline; }
 
@@ -162,6 +163,7 @@ footer p { margin-bottom: 4px; }
   <h3>Qualitative Results</h3>
   <div id="qualitative-figure" hidden>
     <iframe class="qualitative-frame" id="qualitative-pdf" title="WAMLink qualitative results" loading="lazy"></iframe>
+    <p class="qualitative-caption">Future-video and trajectory predictions of WAMLink on NAVSIM.</p>
     <a class="qualitative-link" id="qualitative-pdf-link" target="_blank" rel="noopener noreferrer">Open full-resolution PDF</a>
   </div>
 </article>
