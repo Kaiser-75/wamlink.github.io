@@ -107,6 +107,14 @@ footer p { margin-bottom: 4px; }
 .qualitative-link { display: inline-block; margin-top: 9px; font-size: .88rem; color: var(--blue); text-decoration: none; }
 .qualitative-link:hover { text-decoration: underline; }
 
+
+.navsim-video-gallery { margin: 46px auto 38px; }
+.navsim-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.navsim-video-item { min-width: 0; margin: 0; }
+.navsim-video-item video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #111827; border-radius: 10px; }
+@media (max-width: 720px) {
+  .navsim-video-grid { grid-template-columns: 1fr; gap: 16px; }
+}
 </style>
 </head>
 <body>
@@ -132,6 +140,14 @@ footer p { margin-bottom: 4px; }
 <div class="metric"><strong class="metric-value">50K</strong><span class="metric-label">Training updates</span></div>
 </div>
 <div class="comparison"><span><strong>Over 6×</strong> lower training exposure and <strong>over 50×</strong> fewer planner parameters than SimWAM.</span></div>
+</section>
+<section id="navsim-videos" class="navsim-video-gallery" aria-labelledby="navsim-videos-title">
+<h2 id="navsim-videos-title">NAVSIM Videos</h2>
+<div class="navsim-video-grid">
+<figure class="navsim-video-item"><video controls muted loop playsinline preload="metadata" aria-label="NAVSIM video 1"><source src="static/images/navsim_1.mp4" type="video/mp4"></video></figure>
+<figure class="navsim-video-item"><video controls muted loop playsinline preload="metadata" aria-label="NAVSIM video 2"><source src="static/images/navsim_2.mp4" type="video/mp4"></video></figure>
+<figure class="navsim-video-item"><video controls muted loop playsinline preload="metadata" aria-label="NAVSIM video 3"><source src="static/images/navsim_3.mp4" type="video/mp4"></video></figure>
+</div>
 </section>
 <section id="benchmarks"><h2>Benchmark Results</h2><p class="benchmark-intro">Blank WAMLink entries indicate results not yet reported.</p>
 <article class="benchmark navsim" id="navsim"><h3>1. NAVSIM</h3><p>Planning performance on the NAVSIM <code>navtest</code> benchmark.</p><div aria-label="1. NAVSIM results, scroll horizontally if needed" class="table-wrap" role="region" tabindex="0"><table aria-label="NAVSIM navtest benchmark"><thead><tr><th scope="col">Method</th><th scope="col">Reference</th><th scope="col">Sensors</th><th scope="col">NC ↑</th><th scope="col">DAC ↑</th><th scope="col">EP ↑</th><th scope="col">TTC ↑</th><th scope="col">C ↑</th><th scope="col">PDMS ↑</th></tr></thead><tbody>
