@@ -101,6 +101,11 @@ footer p { margin-bottom: 4px; }
   section { margin: 40px auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.qualitative-frame { display: block; width: 100%; height: min(74vh, 740px); min-height: 420px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.qualitative-link { display: inline-block; margin-top: 9px; font-size: .88rem; color: var(--blue); text-decoration: none; }
+.qualitative-link:hover { text-decoration: underline; }
+@media (max-width: 640px) { .qualitative-frame { height: 420px; min-height: 0; } }
 </style>
 </head>
 <body>
@@ -152,6 +157,24 @@ footer p { margin-bottom: 4px; }
 <tr><td>SimWAM (IL)</td><td>arXiv'26</td><td>1×C</td><td>98.6</td><td>98.0</td><td>84.0</td><td>95.8</td><td>100.0</td><td>90.3</td></tr>
 <tr class="ours"><td>WAMLink (Ours)</td><td>–</td><td>1×C</td><td>98.5</td><td>97.5</td><td>83.6</td><td>94.8</td><td>99.9</td><td>89.3</td></tr>
 </tbody></table></div></article>
+
+<article class="benchmark" id="qualitative">
+  <h3>Qualitative Results</h3>
+  <div id="qualitative-figure" hidden>
+    <iframe class="qualitative-frame" id="qualitative-pdf" title="WAMLink qualitative results" loading="lazy"></iframe>
+    <a class="qualitative-link" id="qualitative-pdf-link" target="_blank" rel="noopener noreferrer">Open full-resolution PDF</a>
+  </div>
+</article>
+<article class="benchmark" id="video-generation">
+  <h3>Future-Video Generation</h3>
+  <p>Video generation quality on NAVSIM <code>navtest</code>. All methods use a 4 s horizon at 2 Hz.</p>
+  <div class="table-wrap" role="region" tabindex="0" aria-label="NAVSIM future-video generation quality, scroll horizontally if needed">
+    <table aria-label="Future-video generation quality on NAVSIM navtest">
+      <thead><tr><th scope="col">Metric</th><th scope="col">SVD</th><th scope="col">DrivingGPT</th><th scope="col">Uni-World VLA</th><th scope="col">PWM</th><th scope="col">ForgeDrive</th><th scope="col">DriveDreamer-Policy</th><th scope="col">SimWAM</th><th scope="col">WAMLink (Ours)</th></tr></thead>
+      <tbody><tr><th scope="row">FVD ↓</th><td>227.5</td><td>142.6</td><td>141.8</td><td>86.0</td><td>69.2</td><td>53.6</td><td>36.3</td><td class="ours">43.02</td></tr></tbody>
+    </table>
+  </div>
+</article>
 <article class="benchmark" id="physicalai"><h3>2. PhysicalAI-Autonomous-Vehicles</h3><p>Open-loop trajectory planning on the 1,000-clip test subset. ADE and FDE are reported in meters.</p><div aria-label="2. PhysicalAI-Autonomous-Vehicles results, scroll horizontally if needed" class="table-wrap" role="region" tabindex="0"><table aria-label="PhysicalAI benchmark"><thead><tr><th rowspan="2" scope="col">Method</th><th rowspan="2" scope="col">Params.</th><th colspan="2" scope="colgroup">3 s</th><th colspan="2" scope="colgroup">4 s</th></tr><tr><th scope="col">ADE ↓</th><th scope="col">FDE ↓</th><th scope="col">ADE ↓</th><th scope="col">FDE ↓</th></tr></thead><tbody>
 <tr><td>VaVAM<sup>*</sup></td><td>1.3B</td><td>2.31</td><td>4.32</td><td>–</td><td>–</td></tr>
 <tr><td>Alpamayo-1.5</td><td>10B</td><td>0.80</td><td>2.31</td><td>1.44</td><td>4.18</td></tr>
@@ -168,5 +191,22 @@ footer p { margin-bottom: 4px; }
 
 </footer>
 </main>
+
+<script>
+(async () => {
+  const endpoint = 'https://api.github.com/repos/Kaiser-75/wamlink.github.io/contents/static/images?ref=main'
+  const response = await fetch(endpoint, { headers: { Accept: 'application/vnd.github+json' } })
+  if (!response.ok) return
+  const files = await response.json()
+  if (!Array.isArray(files)) return
+  const documents = files.filter(file => file.type === 'file' && /\.pdf$/i.test(file.name))
+  documents.sort((left, right) => Number(/qual|figure|result/i.test(right.name)) - Number(/qual|figure|result/i.test(left.name)))
+  if (!documents.length) return
+  const address = `static/images/${encodeURIComponent(documents[0].name)}`
+  document.getElementById('qualitative-pdf').src = `${address}#toolbar=0&navpanes=0&view=FitH`
+  document.getElementById('qualitative-pdf-link').href = address
+  document.getElementById('qualitative-figure').hidden = false
+})().catch(() => {})
+</script>
 </body>
 </html>
