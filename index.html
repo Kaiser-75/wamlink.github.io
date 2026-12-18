@@ -115,6 +115,8 @@ footer p { margin-bottom: 4px; }
 @media (max-width: 720px) {
   .navsim-video-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
+.citation-code { max-width: 900px; margin: 0 auto; padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: .88rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -130,7 +132,6 @@ footer p { margin-bottom: 4px; }
 <nav class="nav" aria-label="Project sections"><a href="#navsim">NAVSIM</a><a href="#physicalai">PhysicalAI-AV</a><a href="#waymo">WOD-E2E</a></nav>
 </header>
 <section id="efficiency" class="efficiency" aria-labelledby="efficiency-title">
-<p class="eyebrow">Preliminary research results</p>
 <h2 id="efficiency-title">Parameter- and Training-Efficient World-Action Modeling</h2>
 <p class="summary">WAMLink achieves 89.33 PDMS on NAVSIM through imitation learning alone, using a 1.3B backbone and a compact planner. Training uses four H100 GPUs.</p>
 <div class="metrics" aria-label="NAVSIM performance and training budget">
@@ -201,11 +202,20 @@ footer p { margin-bottom: 4px; }
 <tr class="ours"><td>WAMLink (Ours)</td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td></tr></tbody></table></div><p class="footnote">* Prediction only up to 3 s.</p></article>
 <article class="benchmark" id="waymo"><h3>3. Waymo Open Dataset (WOD-E2E)</h3><p>Open-loop trajectory planning. ADE is reported in meters and RFS denotes the Rater Feedback Score.</p><div aria-label="3. Waymo Open Dataset (WOD-E2E) results, scroll horizontally if needed" class="table-wrap" role="region" tabindex="0"><table aria-label="Waymo benchmark"><thead><tr><th scope="col">Method</th><th scope="col">ADE@3s ↓</th><th scope="col">ADE@5s ↓</th><th scope="col">RFS ↑</th></tr></thead><tbody>
 <tr class="split"><th colspan="4" scope="rowgroup">Validation split</th></tr>
-<tr><td>Human Driver</td><td>–</td><td>–</td><td>8.13</td></tr><tr><td>VAD</td><td>3.19</td><td>5.81</td><td>4.45</td></tr><tr><td>Hu et al. (2023)</td><td>6.50</td><td>10.81</td><td>5.78</td></tr><tr><td>RAP-DINO</td><td>0.97</td><td>2.20</td><td>7.91</td></tr><tr><td>SimWAM</td><td>0.98</td><td>2.29</td><td>7.99</td></tr><tr><td>SimWAM<sup>*</sup></td><td>0.98</td><td>2.27</td><td>8.29</td></tr><tr class="ours"><td>WAMLink (Ours)</td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td></tr>
+<tr><td>Human Driver</td><td>–</td><td>–</td><td>8.13</td></tr><tr><td>VAD</td><td>3.19</td><td>5.81</td><td>4.45</td></tr><tr><td>UniAD</td><td>6.50</td><td>10.81</td><td>5.78</td></tr><tr><td>RAP-DINO</td><td>0.97</td><td>2.20</td><td>7.91</td></tr><tr><td>SimWAM</td><td>0.98</td><td>2.29</td><td>7.99</td></tr><tr><td>SimWAM<sup>*</sup></td><td>0.98</td><td>2.27</td><td>8.29</td></tr><tr class="ours"><td>WAMLink (Ours)</td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td></tr>
 <tr class="split"><th colspan="4" scope="rowgroup">Test split</th></tr><tr><td>UniPlan</td><td>1.31</td><td>2.99</td><td>7.78</td></tr><tr><td>dVLM-AD</td><td>1.29</td><td>3.02</td><td>7.63</td></tr><tr><td>HMVLM</td><td>1.33</td><td>3.07</td><td>7.74</td></tr><tr><td>AutoVLA<sup>*</sup></td><td>1.35</td><td>2.96</td><td>7.56</td></tr><tr><td>NoRD<sup>*</sup></td><td>1.25</td><td>–</td><td>7.71</td></tr><tr><td>SimWAM</td><td>1.22</td><td>2.69</td><td>7.77</td></tr><tr><td>SimWAM<sup>*</sup></td><td>1.21</td><td>2.68</td><td>7.84</td></tr><tr class="ours"><td>WAMLink (Ours)</td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td><td aria-label="Not yet reported"></td></tr></tbody></table></div><p class="footnote">* Reinforcement-learning refinement.</p></article>
 </section>
+<section id="citation" aria-labelledby="citation-title">
+<h2 id="citation-title">Citation</h2>
+<pre class="citation-code"><code>@misc{hamid2026wamlink,
+  title = {WAMLink: A Recurrent World-Action Model for End-to-End Autonomous Driving},
+  author = {Hamid, Kaiser and Cui, Can and Rahman, Md Mostafizur and Liang, Nade},
+  year = {2026},
+  url = {https://kaiser-75.github.io/wamlink.github.io/}
+}</code></pre>
+</section>
 <footer>
-<p>WAMLink · Research in progress</p>
+<p>WAMLink</p>
 
 </footer>
 </main>
